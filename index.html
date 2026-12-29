@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 상단 바 */
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 0}
 .top .views{display:flex;gap:16px}
+.top .yir{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+.top .yir:hover{opacity:.7}
 .top .views button{display:flex;align-items:center;gap:6px}
 .box{width:11px;height:11px;border:1.6px solid var(--ink);display:inline-block;position:relative}
 [aria-pressed="true"] .box::after{content:"";position:absolute;inset:1.5px;background:var(--ink)}
@@ -158,7 +160,7 @@ footer .c{max-width:1040px;flex:1;text-align:center}
 <body>
 <div class="wrap">
   <header class="top cap">
-    <span></span>
+    <a href="2026/" class="yir">2026 In Review →</a>
     <span class="views">
       <button id="vIndex" aria-pressed="true"><i class="box"></i>Index</button>
       <button id="vGrid" aria-pressed="false"><i class="box"></i>Grid</button>
@@ -233,7 +235,7 @@ function fromSheet(text){
   return rows.map(r=>{ const g=k=>C[k]>=0?(r[C[k]]||"").trim():"";
     return {date:normDate(g("date")),title:g("title"),genre:g("genre"),venue:g("venue"),cast:g("cast"),
       program:g("program")==="—"?"":g("program"),rating:parseFloat(g("rating"))||0,review:g("review"),
-      memo:g("memo"),poster:img(g("poster")),image:img(g("image"))}; });
+      memo:g("memo"),poster:img(g("poster")),image:g("image").split(/[\s,]+/).filter(Boolean).map(img).join(" ")}; });
 }
 // 구글 드라이브 공유 링크를 바로 보이는 이미지 주소로 바꾼다
 function img(u){
@@ -291,7 +293,7 @@ function render(){
     $("#list").innerHTML = html || `<p class="empty">찾는 기록이 없어요.</p>`;
   } else {
     $("#grid").innerHTML = shown.map((r,i)=>`<button class="tile" data-i="${i}">
-      ${(r.poster||r.image)?`<img loading="lazy" src="${esc(r.poster||r.image)}" alt="">`:`<span class="ph"><span>${esc(r.title)}</span><span>${esc(r.genre)}</span></span>`}
+      ${(r.poster||photos(r)[0])?`<img loading="lazy" src="${esc(r.poster||photos(r)[0])}" alt="">`:`<span class="ph"><span>${esc(r.title)}</span><span>${esc(r.genre)}</span></span>`}
       <span class="d">${r.date.replace(/-/g,".")}</span></button>`).join("") || `<p class="empty">찾는 기록이 없어요.</p>`;
   }
 }
@@ -311,7 +313,7 @@ function open(i){
       <dt>별점</dt><dd>${r.rating?star(r):"아직 없음"}</dd>
     </dl>
     <p class="rev ${r.review?"":"wait"}">${r.review?esc(r.review):"감상평을 기다리는 중이에요."}</p>`;
-  slides=[r.poster&&{src:r.poster,lbl:"POSTER"},r.image&&{src:r.image,lbl:"MY PHOTO"}].filter(Boolean); slide=0; drawSlide(r);
+  slides=[r.poster&&{src:r.poster,lbl:"POSTER"},...photos(r).map(src=>({src,lbl:"MY PHOTO"}))].filter(Boolean); slide=0; drawSlide(r);
   $("#cBody").scrollTop=0;
   $("#cPos").textContent=`${i+1} / ${shown.length}`;
   $("#cPrev").disabled=i===0; $("#cNext").disabled=i===shown.length-1;
@@ -328,6 +330,8 @@ function drawSlide(r){
   box.querySelector(".prev")?.addEventListener("click",()=>{slide=(slide+slides.length-1)%slides.length;drawSlide(r)});
   box.querySelector(".next")?.addEventListener("click",()=>{slide=(slide+1)%slides.length;drawSlide(r)});
 }
+// 사진 칸에 여러 장(띄어쓰기·쉼표로 구분)을 넣을 수 있다
+const photos=r=>String(r.image||"").split(/[\s,]+/).filter(Boolean);
 function close(){
   $("#card").classList.remove("open"); $("#card").setAttribute("aria-hidden","true");
   $("#scrim").classList.remove("on");

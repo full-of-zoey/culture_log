@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 In Review — FULL OF ZOEY*</title>
+<meta name="description" content="2026년, 보고 듣고 경험한 것들의 결산.">
+<meta property="og:title" content="2026 In Review — FULL OF ZOEY*">
+<meta property="og:description" content="2026년, 보고 듣고 경험한 것들의 결산.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#34311f;--ol:#8f9a4f;--tx:#c3ca8a;--dim:#7d8150;--line:#4f4b33;--g:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.cap{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--g)}
+
+/* 표지 */
+.cover{position:relative;height:min(92vh,760px);min-height:560px;overflow:hidden}
+.wall{position:absolute;inset:-24px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;opacity:.36;filter:grayscale(.45) contrast(1.05)}
+.wall img,.wall i{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--line)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#34311f00 25%,#34311fcc 70%,#34311f 94%)}
+.top{position:absolute;top:var(--g);left:var(--g);right:var(--g);display:flex;justify-content:space-between;z-index:2}
+.ct{position:absolute;left:0;right:0;bottom:28px;z-index:2}
+.yr{font-size:clamp(120px,38vw,380px);font-weight:640;letter-spacing:-.07em;line-height:.8;color:var(--ol);margin-left:-.04em}
+.yr sup{font-size:.3em;vertical-align:1.6em;margin-left:.02em}
+.lead{font-size:clamp(20px,5.2vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:14px}
+
+section{margin-top:72px}
+h2{color:var(--ol);display:flex;justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+
+/* 티켓 스텁 */
+.stubs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stub{background:var(--ol);color:#34311f;padding:16px 16px 13px;position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;
+  -webkit-mask:radial-gradient(circle 9px at 0 62%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 62%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 62%,#0000 97%,#000) right/51% 100% no-repeat}
+.stub::after{content:"";position:absolute;left:16px;right:16px;top:62%;border-top:2px dashed #34311f55}
+.stub b{font-size:clamp(56px,15vw,96px);font-weight:640;letter-spacing:-.06em;line-height:.9}
+.stub .u{font-size:.42em;letter-spacing:-.02em;margin-left:2px}
+.stub span{font-size:13px;font-weight:700;letter-spacing:.02em;position:relative;z-index:1;padding-top:12px}
+.stub em{font-style:normal;display:block;font-weight:550;letter-spacing:0;opacity:.8;margin-top:2px}
+
+/* 열두 달 */
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end}
+.strip .col{display:flex;flex-direction:column-reverse;gap:3px}
+.strip a,.strip i{display:block;width:100%;aspect-ratio:3/4;background:var(--line);overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip a:hover img{transform:scale(1.06)}
+.ml{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;text-align:center;margin-top:6px;color:var(--dim);font-size:10px;letter-spacing:.02em}
+.mc{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;text-align:center;margin-top:6px;font-size:15px;font-weight:700;color:var(--tx)}
+
+/* 장르 */
+.gen{display:flex;flex-wrap:wrap;gap:7px}
+.gen a{border:1.5px solid var(--tx);border-radius:40px;padding:6px 12px;font-size:14px;font-weight:650}
+.gen a.top1{background:var(--tx);color:var(--bg)}
+.gen a:hover{background:var(--tx);color:var(--bg)}
+
+/* 수상 */
+.award{display:grid;grid-template-columns:118px 1fr;gap:16px;border-top:1.5px solid var(--line);padding:18px 0}
+.award .pic{width:118px;aspect-ratio:3/4;background:var(--line);overflow:hidden}
+.award .pic img{width:100%;height:100%;object-fit:cover}
+.award .pic.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:none}
+.award .k{display:block;color:var(--ol)}
+.award .t{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;margin:7px 0 4px;line-height:1.3;word-break:keep-all}
+.award .m{display:block;font-size:13px;color:var(--dim);font-weight:600;margin-bottom:10px}
+.award .q{font-size:14.5px;line-height:1.7;font-weight:450;word-break:keep-all}
+.award .q::before{content:"“"}.award .q::after{content:"”"}
+
+.end{margin:96px 0 0;padding:28px 0 48px;border-top:1.5px solid var(--line)}
+.end .big{font-size:clamp(40px,11vw,96px);font-weight:640;letter-spacing:-.05em;line-height:.95;color:var(--ol)}
+.end .row{display:flex;justify-content:space-between;margin-top:22px}
+.end a{border-bottom:1.5px solid var(--tx);padding-bottom:2px}
+
+@media (min-width:760px){
+  :root{--g:32px}
+  .wall{grid-template-columns:repeat(12,1fr)}
+  .stubs{grid-template-columns:repeat(4,1fr)}
+  .awards{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .award{grid-template-columns:150px 1fr}.award .pic{width:150px}
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wall" id="wall"></div>
+  <div class="top cap"><a href="../">← Full of Zoey*</a><span>Year in Review</span></div>
+  <div class="ct wrap"><div class="yr" id="yr">2026<sup>*</sup></div><p class="lead" id="lead">보고, 듣고, 경험한 것들</p></div>
+</header>
+
+<main class="wrap">
+  <section><h2 class="cap"><span>01 — Ticket stubs</span><span id="yrS"></span></h2><div class="stubs" id="stubs"></div></section>
+  <section><h2 class="cap"><span>02 — Twelve months</span><span>1 poster = 1 record</span></h2>
+    <div class="strip" id="strip"></div><div class="mc" id="mc"></div><div class="ml cap" id="ml"></div></section>
+  <section><h2 class="cap"><span>03 — Genres</span><span id="gcnt"></span></h2><div class="gen" id="gen"></div></section>
+  <section><h2 class="cap"><span>04 — Awards</span><span>Picked by Zoey</span></h2><div class="awards" id="awards"></div></section>
+  <div class="end"><div class="big">See you<br>in 2027.</div>
+    <div class="row cap"><span>보고, 듣고, 경험하기</span><a href="../">All records →</a></div></div>
+</main>
+
+<script src="../data/records.js"></script>
+<script>
+/* ── 설정: 이 해의 수상 (조이가 고른 것) ──
+   match: 기록을 찾는 날짜와 제목 일부 / quote: 감상평에서 가져온 문장 */
+const YEAR = "2026";
+const AWARDS = [
+  {k:"올해의 공연", match:["2026-11-07","AKMU"], quote:"올해의 공연이다. 두 시간이 넘게 꽉 짜여진 이야기와 연출, 거의 전곡을 따라 부를 수 있는 셋리스트."},
+  {k:"올해의 공연", match:["2026-11-13","래틀"], t:"사이먼 래틀 & 바이에른 방송교향악단 〈부활〉", quote:"마지막 악장에서 먼 나팔소리부터 눈물이 터졌는데 커튼콜을 할 때까지 눈물이 멈추지 않았다. 이런 경험은 처음이야."},
+  {k:"올해의 연극", match:["2026-11-14","로스코"], quote:"끝을 향해 달리는 공연예술에 대한 찬가라는 게 미치는 포인트."},
+  {k:"올해의 뮤지컬", match:["2026-01-24","렌트"], t:"뮤지컬 〈렌트〉", quote:"그동안 〈렌트〉를 수도 없이 봤는데, 오늘 같은 공연은 오늘이 처음이었다. 아마도 올해의 뮤지컬."},
+  {k:"올해의 전시", match:["2026-08-16","예술 학교"], quote:"똑같이 가지고 올 레퍼런스가 되었다기보다는 기획의 시작점에서 가져야 할 질문을 던져준 전시라 더 좋았다."},
+  {k:"올해의 발견", match:["2026-09-13","슈만"], t:"브람스", m:"마르크앙드레 아믈랭의 브람스 피아노 협주곡 2번 · 9.13 국립심포니", quote:"브람스의 곡은 너무 무겁고 진지하다고만 생각했는데, 가을이라는 게 느껴지면서도 쓸쓸함보다는 활기와 우아함이 있었던 곡. 올 가을의 주제곡은 이것!"},
+  {k:"올해의 동행", who:"이나", t:"윤이나", quote:""},
+];
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vS2QENYYMfvAXdCDhnwIticx-fi1BSVblJMI_-8uByMP_eLl0Ai1SSvd8Ze_nWmz1XmlcmvrmW5UsfF/pub?gid=671571205&single=true&output=csv";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c=='"')q=true;else if(c==','){row.push(f);f="";}
+  else if(c=='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!='\r')f+=c;}if(f||row.length){row.push(f);rows.push(row);}return rows;}
+const normDate=s=>{const m=String(s).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`:"";};
+const img=u=>{const m=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w1200`:u;};
+function fromSheet(text){const [h,...rows]=parseCSV(text);const col=n=>h.findIndex(x=>x.trim().startsWith(n));
+  const C={date:col("날짜"),title:col("제목"),genre:col("장르"),venue:col("장소"),rating:col("별점"),review:col("감상평"),poster:col("포스터"),image:col("사진")};
+  return rows.map(r=>{const g=k=>C[k]>=0?(r[C[k]]||"").trim():"";return{date:normDate(g("date")),title:g("title"),genre:g("genre"),venue:g("venue"),
+    rating:parseFloat(g("rating"))||0,review:g("review"),poster:img(g("poster")),image:g("image").split(/[\s,]+/).filter(Boolean).map(img).join(" ")};}).filter(r=>r.date&&r.title);}
+const pic=r=>{const u=r.poster||String(r.image||"").split(" ")[0]||"";return u&&!/^(https?:|data:)/.test(u)?"../"+u:u;}; // 사이트 안 사진은 한 단계 위 폴더
+const tile=(r,cls="")=>pic(r)?`<img loading="lazy" src="${esc(pic(r))}" alt="${esc(r.title)}" onerror="this.replaceWith(document.createElement('i'))">`:"<i></i>";
+const venueKey=v=>/예술의\s?전당/.test(v)?"예술의전당":/롯데콘서트홀/.test(v)?"롯데콘서트홀":/LG아트센터/.test(v)?"LG아트센터":v.split(" ")[0];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+// 공연장 이름으로 도시를 짐작한다 (서울이 아니면 여기에 추가)
+const CITY={"부산":/부산|삼락|조현화랑|달맞이/,"대구":/대구/,"강릉":/강릉/,"통영":/통영/,"인천":/인천|송도/};
+const cityOf=v=>Object.keys(CITY).find(c=>CITY[c].test(v))||"서울";
+const topOf=obj=>Object.entries(obj).sort((a,b)=>b[1]-a[1])[0]||["",0];
+
+function render(all){
+  const Y=all.filter(r=>r.date.startsWith(YEAR)).sort((a,b)=>a.date.localeCompare(b.date));
+  const days=new Set(Y.map(r=>r.date)).size;
+  const gc={},vc={};Y.forEach(r=>{gc[r.genre]=(gc[r.genre]||0)+1;vc[venueKey(r.venue)]=(vc[venueKey(r.venue)]||0)+1;});
+  const [tg,tgn]=topOf(gc),[tv,tvn]=topOf(vc);
+  const cc={};Y.forEach(r=>{const c=cityOf(r.venue);cc[c]=(cc[c]||0)+1;});
+  const cities=Object.keys(cc).sort((a,b)=>a==="서울"?-1:b==="서울"?1:cc[b]-cc[a]);
+  const mate=AWARDS.find(a=>a.who);const mateRecs=mate?Y.filter(r=>new RegExp("with[^.\\n]*"+mate.who).test(r.review)):[];
+
+  $("#yrS").textContent=YEAR;
+  $("#lead").textContent="올 한 해, 보고 듣고 경험한 것들";
+  const ok=Y.filter(pic);$("#wall").innerHTML=Array.from({length:72},(_,i)=>ok[i%ok.length]).map(r=>tile(r)).join("");
+
+  $("#stubs").innerHTML=[
+    [Y.length,"","Records",`${days}일, 일주일에 한 번꼴`],
+    [tgn,"",tg,"가장 많이 본 장르"],
+    [tvn,"번",tv,"가장 많이 간 곳"],
+    [cities.length,"개 도시","서울 밖 "+(cities.length-1)+"곳까지",cities.filter(c=>c!=="서울").join("·")],
+  ].map(([n,u,l,e])=>`<div class="stub"><b>${n}<span class="u">${u}</span></b><span>${esc(l)}<em>${esc(e)}</em></span></div>`).join("");
+
+  let s="",mc="",ml="";
+  for(let m=1;m<=12;m++){const L=Y.filter(r=>+r.date.slice(5,7)===m);
+    s+=`<div class="col">${L.map(r=>`<a href="../?q=${encodeURIComponent(r.title)}" title="${esc(r.date+" "+r.title)}">${tile(r)}</a>`).join("")}</div>`;
+    mc+=`<span>${L.length||""}</span>`;ml+=`<span>${MON[m-1]}</span>`;}
+  $("#strip").innerHTML=s;$("#mc").innerHTML=mc;$("#ml").innerHTML=ml;
+
+  const gs=Object.entries(gc).sort((a,b)=>b[1]-a[1]);$("#gcnt").textContent=gs.length+" kinds";
+  $("#gen").innerHTML=gs.map(([g,n],i)=>`<a class="${i?"":"top1"}" href="../">${esc(g)} ${n}</a>`).join("");
+
+  $("#awards").innerHTML=AWARDS.map(a=>{
+    if(a.who){const pics=mateRecs.slice(0,9);
+      return `<div class="award"><div class="pic mosaic">${pics.map(r=>tile(r)).join("")}</div><div><span class="k cap">${a.k}</span>
+        <span class="t">${esc(a.t)}</span><span class="m">${mateRecs.length}번 함께</span>
+        <p style="font-size:14px;line-height:1.75;font-weight:500">${mateRecs.map(r=>`${+r.date.slice(5,7)}.${+r.date.slice(8)} ${esc(r.title.replace(/\s*\(.*?\)$/,""))}`).join("<br>")}</p></div></div>`;}
+    const r=Y.find(x=>x.date===a.match[0]&&x.title.includes(a.match[1]))||{};
+    const meta=a.m||[r.date&&`${+r.date.slice(5,7)}.${+r.date.slice(8)}`,r.venue].filter(Boolean).join(" · ");
+    return `<div class="award"><div class="pic">${tile(r)}</div><div><span class="k cap">${a.k}</span>
+      <span class="t">${esc(a.t||r.title||"")}</span><span class="m">${esc(meta)}</span>${a.quote?`<p class="q">${esc(a.quote)}</p>`:""}</div></div>`;
+  }).join("");
+}
+
+render(window.RECORDS||[]);
+fetch(SHEET_CSV+"&t="+Date.now()).then(r=>r.ok?r.text():Promise.reject(r.status))
+  .then(t=>{const L=fromSheet(t);if(L.length>10)render(L);}).catch(e=>console.warn("시트를 못 읽어 백업 데이터로 보여줘요:",e));
+</script>
+</body>
+</html>
