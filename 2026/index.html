@@ -71,6 +71,9 @@ h2{color:var(--ol);display:flex;justify-content:space-between;border-bottom:1.5p
 .award .q{font-size:14.5px;line-height:1.7;font-weight:450;word-break:keep-all}
 .award .q::before{content:"“"}.award .q::after{content:"”"}
 
+.mlist{grid-column:1/-1;list-style:none;font-size:13px;line-height:1.85;font-weight:550;margin-top:2px}
+.mlist li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlist span{display:inline-block;width:42px;color:var(--dim)}
 .end{margin:96px 0 0;padding:28px 0 48px;border-top:1.5px solid var(--line)}
 .end .big{font-size:clamp(40px,11vw,96px);font-weight:640;letter-spacing:-.05em;line-height:.95;color:var(--ol)}
 .end .row{display:flex;justify-content:space-between;margin-top:22px}
@@ -129,6 +132,8 @@ function fromSheet(text){const [h,...rows]=parseCSV(text);const col=n=>h.findInd
   const C={date:col("날짜"),title:col("제목"),genre:col("장르"),venue:col("장소"),rating:col("별점"),review:col("감상평"),poster:col("포스터"),image:col("사진")};
   return rows.map(r=>{const g=k=>C[k]>=0?(r[C[k]]||"").trim():"";return{date:normDate(g("date")),title:g("title"),genre:g("genre"),venue:g("venue"),
     rating:parseFloat(g("rating"))||0,review:g("review"),poster:img(g("poster")),image:g("image").split(/[\s,]+/).filter(Boolean).map(img).join(" ")};}).filter(r=>r.date&&r.title);}
+// 함께 본 목록은 한 줄씩: 괄호·기념 문구를 덜어낸 짧은 제목
+const shortT=t=>t.replace(/\s*\(.*?\)$/,"").replace(/개관\s*\d+주년\s*(기념\s*)?특별전\s*/,"").replace(/\s+[\u4e00-\u9fff]+(?=》)/,"");
 const pic=r=>{const u=r.poster||String(r.image||"").split(" ")[0]||"";return u&&!/^(https?:|data:)/.test(u)?"../"+u:u;}; // 사이트 안 사진은 한 단계 위 폴더
 const tile=(r,cls="")=>pic(r)?`<img loading="lazy" src="${esc(pic(r))}" alt="${esc(r.title)}" onerror="this.replaceWith(document.createElement('i'))">`:"<i></i>";
 const venueKey=v=>/예술의\s?전당/.test(v)?"예술의전당":/롯데콘서트홀/.test(v)?"롯데콘서트홀":/LG아트센터/.test(v)?"LG아트센터":v.split(" ")[0];
@@ -170,8 +175,8 @@ function render(all){
   $("#awards").innerHTML=AWARDS.map(a=>{
     if(a.who){const pics=mateRecs.slice(0,9);
       return `<div class="award"><div class="pic mosaic">${pics.map(r=>tile(r)).join("")}</div><div><span class="k cap">${a.k}</span>
-        <span class="t">${esc(a.t)}</span><span class="m">${mateRecs.length}번 함께</span>
-        <p style="font-size:14px;line-height:1.75;font-weight:500">${mateRecs.map(r=>`${+r.date.slice(5,7)}.${+r.date.slice(8)} ${esc(r.title.replace(/\s*\(.*?\)$/,""))}`).join("<br>")}</p></div></div>`;}
+        <span class="t">${esc(a.t)}</span><span class="m">${mateRecs.length}번 함께</span></div>
+        <ul class="mlist">${mateRecs.map(r=>`<li><span>${+r.date.slice(5,7)}.${+r.date.slice(8)}</span>${esc(shortT(r.title))}</li>`).join("")}</ul></div>`;}
     const r=Y.find(x=>x.date===a.match[0]&&x.title.includes(a.match[1]))||{};
     const meta=a.m||[r.date&&`${+r.date.slice(5,7)}.${+r.date.slice(8)}`,r.venue].filter(Boolean).join(" · ");
     return `<div class="award"><div class="pic">${tile(r)}</div><div><span class="k cap">${a.k}</span>

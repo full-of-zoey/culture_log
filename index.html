@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cap{font-size:13px;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
 
 /* 상단 바 */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 0;position:relative;z-index:5}
 .top .views{display:flex;gap:16px}
 .top .yir{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
 .top .yir:hover{opacity:.7}
@@ -72,6 +72,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row{display:grid;grid-template-columns:64px 1fr 210px 74px 54px;gap:14px;align-items:baseline;width:100%;text-align:left;
   padding:9px 6px 7px;border-bottom:var(--rule) solid var(--ink);font-size:15.5px;font-weight:650;transition:background .12s,color .12s}
 .row:hover,.row.on{background:var(--ink);color:var(--bg)}
+.row.rv{background:var(--ink);color:var(--bg);text-decoration:none}
+.row.rv:hover{background:#2a2818}
+.row.rv .rvs{font-weight:500;opacity:.75}
 .row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .v,.row .g{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .s{text-align:right}
@@ -160,7 +163,7 @@ footer .c{max-width:1040px;flex:1;text-align:center}
 <body>
 <div class="wrap">
   <header class="top cap">
-    <a href="2026/" class="yir">2026 In Review →</a>
+    <span></span>
     <span class="views">
       <button id="vIndex" aria-pressed="true"><i class="box"></i>Index</button>
       <button id="vGrid" aria-pressed="false"><i class="box"></i>Grid</button>
@@ -243,6 +246,7 @@ function img(u){
   return m?`https://lh3.googleusercontent.com/d/${m[1]}=w1600`:u;
 }
 setData(window.RECORDS||[]);
+const REVIEWS = ["2026"]; // 결산 페이지가 있는 해
 const GENRES = ["전체","클래식","오페라","발레","무용","뮤지컬","연극","콘서트","페스티벌","전시"];
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -282,7 +286,11 @@ function render(){
     const byYear={}; shown.forEach(r=>byYear[r.date.slice(0,4)]=(byYear[r.date.slice(0,4)]||0)+1);
     shown.forEach((r,i)=>{
       const ry=r.date.slice(0,4);
-      if(ry!==y){ y=ry; html+=`<div class="year cap"><span>No. ${y}</span><span>${byYear[y]} Records</span></div>`; }
+      if(ry!==y){ y=ry; html+=`<div class="year cap"><span>No. ${y}</span><span>${byYear[y]} Records</span></div>`;
+        // 결산 페이지가 있는 해는 목록 맨 위에 리뷰 줄 (전체 보기에서만)
+        if(REVIEWS.includes(y) && genre==="전체" && !query) html+=`<a class="row rv" href="${y}/">
+          <span class="d">${y}</span><span class="t">${y} In Review<span class="rvs"> — 올 한 해 결산</span></span>
+          <span class="v">수상 · 통계 · 열두 달</span><span class="g">Review<span class="mv"> · 수상 · 통계 · 열두 달</span></span><span class="s">→</span></a>`; }
       html+=`<button class="row" data-i="${i}">
         <span class="d">${md(r.date)}</span>
         <span class="t">${esc(r.title)}</span>
