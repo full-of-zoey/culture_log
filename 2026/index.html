@@ -71,9 +71,11 @@ h2{color:var(--ol);display:flex;justify-content:space-between;border-bottom:1.5p
 .award .q{font-size:14.5px;line-height:1.7;font-weight:450;word-break:keep-all}
 .award .q::before{content:"“"}.award .q::after{content:"”"}
 
-.mlist{grid-column:1/-1;list-style:none;font-size:13px;line-height:1.85;font-weight:550;margin-top:2px}
+.mlist{list-style:none;font-size:13px;line-height:1.85;font-weight:550;margin-top:2px}
 .mlist li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mlist span{display:inline-block;width:42px;color:var(--dim)}
+.award.mate{grid-template-areas:"pic info" "list list"}
+.award.mate>.pic{grid-area:pic}.award.mate>div:not(.pic){grid-area:info}.award.mate .mlist{grid-area:list}
 .end{margin:96px 0 0;padding:28px 0 48px;border-top:1.5px solid var(--line)}
 .end .big{font-size:clamp(40px,11vw,96px);font-weight:640;letter-spacing:-.05em;line-height:.95;color:var(--ol)}
 .end .row{display:flex;justify-content:space-between;margin-top:22px}
@@ -85,6 +87,11 @@ h2{color:var(--ol);display:flex;justify-content:space-between;border-bottom:1.5p
   .stubs{grid-template-columns:repeat(4,1fr)}
   .awards{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   .award{grid-template-columns:150px 1fr}.award .pic{width:150px}
+  /* PC: 함께 본 목록은 다른 수상의 인용문처럼 이름 아래, 같은 글씨 크기로 */
+  .award.mate{grid-template-areas:"pic info" "pic list";grid-template-rows:auto 1fr;align-content:start}
+  .award.mate .mlist{font-size:14.5px;line-height:1.7;font-weight:450;margin-top:0}
+  .award.mate .mlist li{white-space:normal;display:grid;grid-template-columns:44px 1fr}
+  .award.mate .mlist span{width:auto}
 }
 </style>
 </head>
@@ -174,7 +181,7 @@ function render(all){
 
   $("#awards").innerHTML=AWARDS.map(a=>{
     if(a.who){const pics=mateRecs.slice(0,9);
-      return `<div class="award"><div class="pic mosaic">${pics.map(r=>tile(r)).join("")}</div><div><span class="k cap">${a.k}</span>
+      return `<div class="award mate"><div class="pic mosaic">${pics.map(r=>tile(r)).join("")}</div><div><span class="k cap">${a.k}</span>
         <span class="t">${esc(a.t)}</span><span class="m">${mateRecs.length}번 함께</span></div>
         <ul class="mlist">${mateRecs.map(r=>`<li><span>${+r.date.slice(5,7)}.${+r.date.slice(8)}</span>${esc(shortT(r.title))}</li>`).join("")}</ul></div>`;}
     const r=Y.find(x=>x.date===a.match[0]&&x.title.includes(a.match[1]))||{};
